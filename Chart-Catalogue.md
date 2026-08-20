@@ -1,0 +1,56 @@
+# Chart catalogue
+
+22 charts. Every one runs from the core engine, the web component, and all four
+framework wrappers, in SVG and canvas. Scatter also has an experimental WebGPU
+path; the other charts accept `renderer: "webgpu"` and fall back to canvas.
+
+Each name links to its live demo page on the docs site.
+
+## Trends
+
+| Chart | For |
+| --- | --- |
+| [Line](https://michi-vz.netlify.app/charts/line) | Trends over time, one or many series, optional gap detection |
+| [Fan](https://michi-vz.netlify.app/charts/fan) | Forecast fan: history, dashed median, nested confidence bands |
+| [Range](https://michi-vz.netlify.app/charts/range) | Min and max bands per series over time |
+
+## Composition
+
+| Chart | For |
+| --- | --- |
+| [Area](https://michi-vz.netlify.app/charts/area) | Part-to-whole over time, stacked |
+| [Ribbon](https://michi-vz.netlify.app/charts/ribbon) | Stacked columns linked by connector ribbons across periods |
+| [Vertical Stack Bar](https://michi-vz.netlify.app/charts/vertical-stack-bar) | Stacked columns with an explicit missing-data marker |
+| [Bar-Bell](https://michi-vz.netlify.app/charts/bar-bell) | Cumulative horizontal segments with end-cap circles |
+| [Treemap](https://michi-vz.netlify.app/charts/treemap) | Hierarchical tiles, optional two-part split, mobile stack layout |
+| [Pie / Donut](https://michi-vz.netlify.app/charts/pie) | Share of a whole, `innerRadiusRatio` for a donut |
+| [Bubble](https://michi-vz.netlify.app/charts/bubble) | Gravity-clustered circles, optional realized core and untapped ring |
+
+## Comparison
+
+| Chart | For |
+| --- | --- |
+| [Comparable Bar](https://michi-vz.netlify.app/charts/comparable) | Two overlaid horizontal sub-bars per label, based against compared |
+| [Comparable Vertical Bar](https://michi-vz.netlify.app/charts/comparable-vertical-bar) | The same pairing as columns, with a change arrow per pair |
+| [Dual Bar (Tornado)](https://michi-vz.netlify.app/charts/dual) | Diverging bars from a centre line, population pyramids |
+| [Gap](https://michi-vz.netlify.app/charts/gap) | Two values per label joined by a gap bar |
+| [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each |
+| [Gauge (Rings)](https://michi-vz.netlify.app/charts/gauge) | Concentric rings, one per item, with a centre readout |
+| [Fountain (Jet d'Eau)](https://michi-vz.netlify.app/charts/fountain) | Apex height is the value, plume width is the uncertainty. Experimental |
+
+## Correlation and flow
+
+| Chart | For |
+| --- | --- |
+| [Scatter](https://michi-vz.netlify.app/charts/scatter) | Two numeric variables, bubble size for a third |
+| [Sankey](https://michi-vz.netlify.app/charts/sankey) | Flows between nodes, band thickness is the value |
+| [Radial Tree](https://michi-vz.netlify.app/charts/radial-tree) | Radial dendrogram with adaptive label density |
+
+## Maps
+
+| Chart | For |
+| --- | --- |
+| [Choropleth Map](https://michi-vz.netlify.app/charts/choropleth-map) | Your GeoJSON shaded by threshold scale or category map, 13 projections |
+| [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols pulled apart by a one-shot force simulation |
+
+Map data is never bundled. `geography` is always a prop.
