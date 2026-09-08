@@ -58,3 +58,26 @@ Docker in that case, or clear the root-owned paths.
 
 Usually missing Chromium system libraries on the runner host, not a chart bug.
 See [CI and Deploys](CI-and-Deploys).
+
+## `sharedTooltip` on a LineChart shows nothing (svg renderer)
+
+Fixed in core 1.20.1. Before that the shared (column) tooltip and host
+click-to-pin only ran on the canvas/webgpu renderers; on svg the per-line
+overlays showed the single-series tooltip and the formatter was never called.
+Symptom: the crosshair moves, the tooltip holds `<strong>Label</strong><br>year:
+value` and stays hidden. Upgrade; no consumer change needed.
+
+## A release published six packages and `latest` is uninstallable
+
+`changeset publish` continues past a failed package, and the wrappers pin their
+siblings exactly (`angular` -> `core`, `react` -> `devtools`). Re-run
+`pnpm release` (it skips published versions), then verify every packument. See
+[Release Process](Release-Process).
+
+## Angular: `(michi-vz:dataprocessed)` in a template does not compile
+
+Angular parses the part before the colon as an event target (`window:`,
+`document:`). Listen imperatively: `el.addEventListener("michi-vz:dataprocessed",
+handler)` in `afterNextRender`, and pass the `injector` to `bindChart` because
+that callback runs outside the injection context.
+

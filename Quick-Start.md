@@ -53,10 +53,45 @@ Wrappers are actions, one per chart:
 
 ## Angular
 
+`@michi-vz/angular` is a thin layer over the web components: it registers the
+elements and gives you typed `apply<Chart>Props` functions plus `bindChart`,
+which re-applies a `Signal<Props>` whenever it changes. Angular 16 and up.
+
 ```ts
-import { applyLineChartProps } from "@michi-vz/angular";
-// then apply to a <michi-vz-line-chart> element reference
+import {
+  afterNextRender, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, inject, Injector,
+  input, viewChild,
+} from "@angular/core";
+import { applyLineChartProps, bindChart, type LineChartElement, type LineChartProps } from "@michi-vz/angular";
+
+@Component({
+  selector: "app-trend",
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `<michi-vz-line-chart #chart></michi-vz-line-chart>`,
+})
+export class TrendComponent {
+  readonly props = input.required<LineChartProps>();
+  private readonly chart = viewChild.required<ElementRef<LineChartElement>>("chart");
+  private readonly injector = inject(Injector);
+
+  constructor() {
+    afterNextRender(() => {
+      const el = this.chart().nativeElement;
+      // Events carry a colon, which Angular templates parse as a target prefix
+      // (window:, document:) - listen imperatively instead of (michi-vz:x)="...".
+      el.addEventListener("michi-vz:dataprocessed", (e) => console.log((e as CustomEvent).detail));
+      // afterNextRender runs outside the injection context: pass the injector.
+      bindChart(el, this.props, applyLineChartProps, this.injector);
+    });
+  }
+}
 ```
+
+Size the element yourself (a `ResizeObserver` on the host feeding `width` into
+the props signal works well); the engine draws at the `width`/`height` it is
+given. Consumer CSS reaches the marks on the svg renderer, so keep
+`renderer: "svg"` when you override stroke widths or marker radii.
 
 ## Web component, no build step
 

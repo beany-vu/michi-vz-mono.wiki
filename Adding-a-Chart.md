@@ -91,6 +91,25 @@ Hits live in the root README, every package README, `apps/docs/index.md`,
 `apps/docs/charts/index.md`, `.vitepress/theme/Layout.vue`, and
 `apps/docs/scripts/extract-props.test.mjs`, which is a real test and fails CI.
 
+## Adding a prop to an existing chart
+
+Smaller, but the same drift traps apply. In order: failing test, `types.ts`
+JSDoc, engine and renderers, context if it should be observable, then:
+
+- **Web component**: three edits in `packages/wc/src/<chart>.ts`: a
+  `static properties` entry (primitive -> `{type, attribute: "kebab-case"}`,
+  object/array/function -> `{attribute: false}`), a typed field, and a
+  `chartProps` getter line.
+- **Angular**: one `if (props.x !== undefined) el.x = props.x;` line in
+  `apply<Chart>Props`. React, Vue and Svelte pass props through.
+- `pnpm --filter docs test`: the wrapper-parity guard fails if either forward is
+  missing. `tsc` cannot catch it, since omitting an optional prop is not a type
+  error.
+- Docs: a section in `charts/<slug>.md` in all four locales (`api/<slug>.md`
+  regenerates from `props.json`), an example, a playground self-test.
+- Changeset, what's-new in four locales, this wiki's
+  [Chart Catalogue](Chart-Catalogue) row if the capability is user-visible.
+
 ## 9. Verify
 
 ```bash

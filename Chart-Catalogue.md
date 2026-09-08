@@ -51,6 +51,6 @@ Each name links to its live demo page on the docs site.
 | Chart | For |
 | --- | --- |
 | [Choropleth Map](https://michi-vz.netlify.app/charts/choropleth-map) | Your GeoJSON shaded by threshold scale or category map, 13 projections |
-| [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols pulled apart by a one-shot force simulation |
+| [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols: force de-overlap, exact placement, or equal hexagon tiles on a honeycomb (`shape: "hexagon"`, `positionMode: "honeycomb"`) with a value colour scale and pin markers |
 
 Map data is never bundled. `geography` is always a prop.
