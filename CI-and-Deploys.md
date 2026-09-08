@@ -46,3 +46,29 @@ pnpm deploy:docs            # netlify deploy --prod, prebuilt
 
 Netlify must build with `pnpm --filter "docs..."` so workspace dependencies build
 first.
+
+## Dependency alerts (Dependabot) from the command line
+
+Dependabot files alerts against `pnpm-lock.yaml`. You do not have to read them on
+the website:
+
+```bash
+pnpm audit                 # same advisories, local, no auth; the root script `pnpm run audit` fails below "moderate"
+gh api 'repos/beany-vu/michi-vz-mono/dependabot/alerts?state=open&per_page=100' \
+  --jq '.[] | "\(.security_advisory.severity)\t\(.dependency.package.name)\t\(.security_vulnerability.vulnerable_version_range)\t\(.security_advisory.summary)"'
+```
+
+The `gh` call needs a token with the `security_events` scope (`gh auth refresh -s
+security_events`). Without `gh`: `curl -H "Authorization: Bearer $GITHUB_TOKEN"
+https://api.github.com/repos/beany-vu/michi-vz-mono/dependabot/alerts?state=open`.
+
+Fix policy: the alerts so far have all been dev-toolchain transitives (vite,
+esbuild, vitest, postcss, eslint, storybook chains); the published packages only
+depend on d3, dompurify and lit. Fix with scoped `pnpm.overrides` in the root
+`package.json` (`"js-yaml@3": "^3.15.1"` style selectors keep majors apart), run
+`pnpm install`, then the full gate: `pnpm typecheck && pnpm build && pnpm test`,
+`pnpm --filter docs test`, `pnpm verify:playground`, and the storybook build.
+No changeset or release is needed unless a published package's own
+`dependencies` changed. 2026-09-08: 22 advisories closed this way, including
+vitepress 1.6 running on vite 7 through the override.
+
