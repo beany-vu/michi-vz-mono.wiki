@@ -34,7 +34,7 @@ Each name links to its live demo page on the docs site.
 | [Comparable Vertical Bar](https://michi-vz.netlify.app/charts/comparable-vertical-bar) | The same pairing as columns, with a change arrow per pair |
 | [Dual Bar (Tornado)](https://michi-vz.netlify.app/charts/dual) | Diverging bars from a centre line, population pyramids |
 | [Gap](https://michi-vz.netlify.app/charts/gap) | Two values per label joined by a gap bar |
-| [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each |
+| [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each. Since core 1.22.0 the hovered POLE is resolved in every renderer, so `tooltipFormatter` receives `date` (the axis label) on svg too, and dimmed series are not hit-tested |
 | [Gauge (Rings)](https://michi-vz.netlify.app/charts/gauge) | Concentric rings, one per item, with a centre readout |
 | [Fountain (Jet d'Eau)](https://michi-vz.netlify.app/charts/fountain) | Apex height is the value, plume width is the uncertainty. Experimental |
 

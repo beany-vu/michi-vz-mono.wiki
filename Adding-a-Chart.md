@@ -38,30 +38,42 @@ context `XxxChartContext`, element `michi-vz-xxx-chart`, examples key
 
 ## 3. Framework wrappers
 
-12. React `src/index.tsx`: a `forwardRef` component plus its handle type.
-13. Vue, Svelte, Angular `src/index.ts`: the component, the action, and the
-    `applyXxxChartProps` binding respectively.
+Since v1.12.0 every wrapper is split one module per chart, mirroring `wc`, so each
+wrapper now costs three edits rather than one. `subpath-parity.test.mjs` fails until
+all four packages carry all three.
+
+12. React `src/xxx-chart.tsx`: a `forwardRef` component plus its handle type. Import
+    the provider and hook from `./internal/context`; never call `createContext`.
+13. Vue `src/xxx-chart.ts` (PascalCase component), Svelte `src/xxx-chart.ts`
+    (camelCase action), Angular `src/xxx-chart.ts` (`applyXxxChartProps`, plus
+    `import "@michi-vz/wc/xxx-chart"` for the registration side effect).
+14. In EACH of the four packages: re-export from `src/index.ts` (the back-compat
+    barrel), add the `src/xxx-chart.*` entry to `tsup.config.ts`, and add the
+    `./xxx-chart` key to `package.json` exports.
+
+Do NOT add `sideEffects: false` to `packages/angular`; registration is its side effect.
+`react`, `vue` and `svelte` keep theirs.
 
 The four wrappers are independent. Do them in parallel.
 
 ## 4. Examples
 
-14. `packages/examples/src/index.ts`: a realistic dataset under `"xxx-chart"`.
+15. `packages/examples/src/index.ts`: a realistic dataset under `"xxx-chart"`.
     Map datasets need density, roughly 30 to 50 points across every continent, or
     the map reads as a scatter plot.
 
 ## 5. Docs, 4 locales
 
-15. `charts/<slug>.md` and `api/<slug>.md`, under root, `fr/`, `nl/`, `vi/`.
-16. `charts/index.md`: add a bullet and bump the count.
-17. `.vitepress/i18n.ts`: `chartNames` in all four locales.
-18. `.vitepress/config.ts`: add the slug to `chartOrder`. Missing it hides the
+16. `charts/<slug>.md` and `api/<slug>.md`, under root, `fr/`, `nl/`, `vi/`.
+17. `charts/index.md`: add a bullet and bump the count.
+18. `.vitepress/i18n.ts`: `chartNames` in all four locales.
+19. `.vitepress/config.ts`: add the slug to `chartOrder`. Missing it hides the
     chart from the nav and sidebar entirely.
-19. `.vitepress/theme/previews.ts`: a thumbnail. A missing entry fails silently
+20. `.vitepress/theme/previews.ts`: a thumbnail. A missing entry fails silently
     and renders an empty home card, so check the home atlas visually.
-20. `.vitepress/theme/ChartAtlas.vue`: a card in the hardcoded `CARDS` array, then
+21. `.vitepress/theme/ChartAtlas.vue`: a card in the hardcoded `CARDS` array, then
     renumber the roman numerals.
-21. `scripts/extract-props.mjs`: add the chart to `CHARTS`. The docs test
+22. `scripts/extract-props.mjs`: add the chart to `CHARTS`. The docs test
     hardcodes the chart count, so bump it.
 
 `llms.txt` and `llms-full.txt` regenerate on every docs build. Commit them, do
@@ -70,8 +82,8 @@ sentence ships in the llms reference.
 
 ## 6. Storybook and playground
 
-22. `apps/storybook/src/<slug>.stories.ts` plus a line in `gallery.stories.ts`.
-23. `playground/index.html`: a self-test card. Not optional. It is the only gate
+23. `apps/storybook/src/<slug>.stories.ts` plus a line in `gallery.stories.ts`.
+24. `playground/index.html`: a self-test card. Not optional. It is the only gate
     that catches SVG cascade and canvas colour-probe bugs, which jsdom cannot see.
 
 ## 7. Insights

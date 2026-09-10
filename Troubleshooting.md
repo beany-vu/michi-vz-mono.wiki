@@ -67,6 +67,33 @@ overlays showed the single-series tooltip and the formatter was never called.
 Symptom: the crosshair moves, the tooltip holds `<strong>Label</strong><br>year:
 value` and stays hidden. Upgrade; no consumer change needed.
 
+## An Angular chart element renders nothing, and nothing throws
+
+You marked `packages/angular` (or one of its per-chart modules) `sideEffects: false`.
+
+Registering the custom element IS the side effect: each `packages/angular/src/<chart>.ts`
+begins `import "@michi-vz/wc/<chart>"` purely for that registration. Declaring the module
+pure invites the bundler to drop that import, so `<michi-vz-radar-chart>` stays an
+unupgraded unknown element: it lays out as an empty inline box, and no error is raised.
+
+`packages/angular` must have NO `sideEffects` key at all. `react`, `vue` and `svelte`
+keep `"sideEffects": false`, correctly, because they call `mount*` directly and register
+nothing. The asymmetry looks like an oversight and is not; `subpath-parity.test.mjs`
+asserts both halves so it cannot be "tidied up".
+
+## MichiVzProvider is mounted but colours fall back to defaults (React)
+
+Two `createContext` calls exist. React context identity is per module instance, so a
+provider created in one module cannot be read by a hook created in another: the consumer
+silently receives the default state, and `colorsMapping` / `disabledItems` appear to be
+ignored. Nothing throws.
+
+Every chart module must import the provider and hook from `packages/react/src/internal/context.tsx`,
+the single module that owns the context, and must never call `createContext` itself.
+Two guards cover this: a runtime test that renders a subpath-imported chart under a
+barrel-imported provider, and a build check that exactly one emitted chunk contains
+`createContext`.
+
 ## A release published six packages and `latest` is uninstallable
 
 `changeset publish` continues past a failed package, and the wrappers pin their

@@ -1,23 +1,39 @@
 # Packages
 
 All published under the [@michi-vz](https://www.npmjs.com/org/michi-vz) npm
-scope. Versions below are the state of `main` on 2026-09-08 (release v1.11.12); npm is
+scope. Versions below are the state of `main` on 2026-09-10 (release v1.12.0); npm is
 the source of truth.
 
 | Package | Version | For |
 | --- | --- | --- |
-| `@michi-vz/core` | 1.21.0 | The engine. No framework dependencies |
-| `@michi-vz/wc` | 1.14.0 | Native web components, Lit, light DOM |
-| `@michi-vz/react` | 1.11.12 | React 18 and up |
-| `@michi-vz/vue` | 1.7.12 | Vue 3 |
-| `@michi-vz/svelte` | 1.7.12 | Svelte 4 and up |
-| `@michi-vz/angular` | 1.14.0 | Angular 16 and up |
-| `@michi-vz/insights` | 0.2.27 | Opt-in AI layer. Experimental |
-| `@michi-vz/devtools` | 0.2.27 | In-page inspect, diff, profile, audit. Dev dependency |
-| `@michi-vz/examples` | 1.1.12 | Shared example datasets, used by docs and Storybook |
+| `@michi-vz/core` | 1.22.0 | The engine. No framework dependencies |
+| `@michi-vz/wc` | 1.14.1 | Native web components, Lit, light DOM |
+| `@michi-vz/react` | 1.12.0 | React 18 and up |
+| `@michi-vz/vue` | 1.8.0 | Vue 3 |
+| `@michi-vz/svelte` | 1.8.0 | Svelte 4 and up |
+| `@michi-vz/angular` | 1.15.0 | Angular 16 and up |
+| `@michi-vz/insights` | 0.2.28 | Opt-in AI layer. Experimental |
+| `@michi-vz/devtools` | 0.2.28 | In-page inspect, diff, profile, audit. Dev dependency |
+| `@michi-vz/examples` | 1.1.13 | Shared example datasets, used by docs and Storybook |
 
 Versions differ per package because Changesets only bumps what a change
 actually touches.
+
+## Importing a single chart
+
+Since v1.12.0 every framework package exposes one subpath per chart, matching
+`wc`, so a bundler can drop the charts you do not use:
+
+```ts
+import { RadarChart } from "@michi-vz/react/radar-chart";
+import { RadarChart } from "@michi-vz/vue/radar-chart";
+import { radarChart } from "@michi-vz/svelte/radar-chart";
+import { bindChart, applyRadarChartProps } from "@michi-vz/angular/radar-chart";
+```
+
+The bare barrel still works and still registers every element, so this is purely
+additive. `apps/docs/scripts/subpath-parity.test.mjs` fails if a chart is missing
+a subpath in any of the five packages.
 
 ## What insights covers
 
