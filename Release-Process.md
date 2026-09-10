@@ -28,8 +28,24 @@ when changesets are pending; with no pending changesets it publishes directly.
 
 ```bash
 pnpm release              # turbo build, then changeset publish
-git push origin --tags    # github-releases.yml creates the GitHub Releases from the tags
+git push origin --tags    # see the note below: this does NOT create the Releases
 ```
+
+**Two things to expect here, both observed repeatedly:**
+
+1. **The first `pnpm release` publishes only some packages.** `core` and `devtools`
+   failed on the first run of three consecutive releases (both 2026-09-08 releases and
+   2026-09-10). Treat a second `pnpm release` as a normal part of the procedure, not a
+   recovery step: changesets skips already-published versions and completes the
+   stragglers. Until it does, every framework wrapper is uninstallable, because each
+   pins `core` EXACTLY (`@michi-vz/react@1.12.0` requires `@michi-vz/core@1.22.0`, and
+   a missing core makes `npm install @michi-vz/react` fail outright). Always verify
+   with a direct registry read before telling anyone the release is out.
+2. **Pushing tags does NOT create the GitHub Releases.** `github-releases.yml` is
+   described as running on tag push, but every run in its history is `schedule`; no
+   push event has ever triggered it (checked 2026-09-10). The Releases appear at the
+   next daily cron (~11:16 UTC), or immediately if you run the workflow manually from
+   the Actions tab. It is idempotent, so a manual run is always safe.
 
 Publishing goes through the granular npm token in `~/.npmrc` (local) or the
 repo secret `NPM_TOKEN` (Actions). Granular tokens expire every 90 days; refresh
