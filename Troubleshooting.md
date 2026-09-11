@@ -94,6 +94,37 @@ Two guards cover this: a runtime test that renders a subpath-imported chart unde
 barrel-imported provider, and a build check that exactly one emitted chunk contains
 `createContext`.
 
+## `pnpm release` reports success but a package is not actually on npm (E409 "previously staged version")
+
+This is the mechanism behind the long-running "core and devtools fail the first run" pattern,
+identified on 2026-09-11 after it recurred on a FOURTH consecutive release.
+
+Symptom sequence:
+
+1. `pnpm release` prints `success packages published successfully` for all eight packages.
+2. A direct registry read shows two of them missing. Check the VERSION path, not the
+   dist-tag: `curl -s -o /dev/null -w "%{http_code}" https://registry.npmjs.org/@michi-vz%2Fcore/1.23.0`.
+   A 404 there, and the version absent from the packument's `versions` list, means it really
+   did not publish. (Do not trust `npm view`; it lags.)
+3. A second `pnpm release` fails with
+   `E409 Conflict - Cannot publish over previously staged version "1.23.0"`.
+4. A few minutes later, a third `pnpm release` reports the version is already published, and
+   the registry agrees.
+
+So the version is not lost: npm holds it in a **staged** state that neither serves it nor
+allows re-publishing, and it completes server-side on its own. **E409 here means "wait", not
+"broken".** Do not bump to a new version to escape it, and do not try to force-publish: both
+make the mess permanent.
+
+**While it is stuck, every framework wrapper is uninstallable at `latest`**, because each pins
+`core` EXACTLY. `npm install @michi-vz/angular` fails with
+`ETARGET No matching version found for @michi-vz/core@1.23.0`. That breaks any consumer CI
+that installs `@latest`, so verify before announcing a release, and re-run until the registry
+confirms.
+
+Note the first run can report success for a package that did not land, so the publish output
+is not evidence. Only a registry read is.
+
 ## A release published six packages and `latest` is uninstallable
 
 `changeset publish` continues past a failed package, and the wrappers pin their
