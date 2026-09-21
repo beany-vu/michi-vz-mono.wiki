@@ -99,6 +99,12 @@ barrel-imported provider, and a build check that exactly one emitted chunk conta
 This is the mechanism behind the long-running "core and devtools fail the first run" pattern,
 identified on 2026-09-11 after it recurred on a FOURTH consecutive release.
 
+**It is not limited to core and devtools.** On 2026-09-21 (v1.12.3, the FIFTH consecutive
+occurrence) all EIGHT packages staged on the first run, and they cleared in waves over three
+runs: core, devtools and insights after ~100s; react and svelte on the third run; wc, angular
+and vue ~140s after that. Budget for several runs and poll the registry between them rather
+than assuming a package is broken because it is still missing.
+
 Symptom sequence:
 
 1. `pnpm release` prints `success packages published successfully` for all eight packages.
@@ -124,6 +130,15 @@ confirms.
 
 Note the first run can report success for a package that did not land, so the publish output
 is not evidence. Only a registry read is.
+
+### The mirror image: the registry is fine but `npm install` says ETARGET
+
+Once every version path returns 200 AND the packument's `dist-tags.latest` names the new
+version, the release IS live. If `npm install --dry-run @michi-vz/angular@latest` still fails
+with `ETARGET No matching version found`, that is npm's **locally cached packument**, not the
+registry - the same error text as the staged case, from the opposite cause. Re-run with
+`--prefer-online` to force revalidation. Check the registry first, so you know which of the
+two you are looking at.
 
 ## A release published six packages and `latest` is uninstallable
 
