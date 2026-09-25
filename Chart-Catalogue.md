@@ -30,8 +30,8 @@ Each name links to its live demo page on the docs site.
 
 | Chart | For |
 | --- | --- |
-| [Comparable Bar](https://michi-vz.netlify.app/charts/comparable) | Two overlaid horizontal sub-bars per label, based against compared |
-| [Comparable Vertical Bar](https://michi-vz.netlify.app/charts/comparable-vertical-bar) | The same pairing as columns, with a change arrow per pair |
+| [Comparable Bar](https://michi-vz.netlify.app/charts/comparable) | Two overlaid horizontal sub-bars per label, based against compared. Since core 1.26.0, `barRadius` sets the corner radius in px (default 5; `0` = square), clamped to half the bar's width or height identically in svg and canvas; webgpu stays square |
+| [Comparable Vertical Bar](https://michi-vz.netlify.app/charts/comparable-vertical-bar) | The same pairing as columns, with a change arrow per pair. Since core 1.26.0, `barRadius` sets the corner radius (default 5; `0` = square), same clamp as the horizontal chart |
 | [Dual Bar (Tornado)](https://michi-vz.netlify.app/charts/dual) | Diverging bars from a centre line, population pyramids |
 | [Gap](https://michi-vz.netlify.app/charts/gap) | Two values per label joined by a gap bar |
 | [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each. Since core 1.22.0 the hovered POLE is resolved in every renderer, so `tooltipFormatter` receives `date` (the axis label) on svg too, and dimmed series are not hit-tested |

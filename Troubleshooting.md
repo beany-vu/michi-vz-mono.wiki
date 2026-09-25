@@ -105,6 +105,12 @@ runs: core, devtools and insights after ~100s; react and svelte on the third run
 and vue ~140s after that. Budget for several runs and poll the registry between them rather
 than assuming a package is broken because it is still missing.
 
+**A second run is not always needed.** On 2026-09-25 (v1.12.4, the sixth occurrence) all
+eight 404'd on the version path straight after a "success", then landed ON THEIR OWN from
+that single run in waves over about four minutes (vue, svelte, devtools and insights first,
+wc last). So poll the version paths every 15s or so for a few minutes BEFORE re-running
+`pnpm release`; re-run only for a package that is still missing after that.
+
 Symptom sequence:
 
 1. `pnpm release` prints `success packages published successfully` for all eight packages.
