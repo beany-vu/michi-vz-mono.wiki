@@ -34,7 +34,7 @@ Each name links to its live demo page on the docs site.
 | [Comparable Vertical Bar](https://michi-vz.netlify.app/charts/comparable-vertical-bar) | The same pairing as columns, with a change arrow per pair. Since core 1.26.0, `barRadius` sets the corner radius (default 5; `0` = square), same clamp as the horizontal chart |
 | [Dual Bar (Tornado)](https://michi-vz.netlify.app/charts/dual) | Diverging bars from a centre line, population pyramids |
 | [Gap](https://michi-vz.netlify.app/charts/gap) | Two values per label joined by a gap bar |
-| [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each. Since core 1.22.0 the hovered POLE is resolved in every renderer, so `tooltipFormatter` receives `date` (the axis label) on svg too, and dimmed series are not hit-tested |
+| [Radar](https://michi-vz.netlify.app/charts/radar) | Several entities across shared axes, one polygon each. Since core 1.22.0 the hovered POLE is resolved in every renderer, so `tooltipFormatter` receives `date` (the axis label) on svg too, and dimmed series are not hit-tested. `niceMaxValue` (core 1.28.0) rounds the outer ring to a round number |
 | [Gauge (Rings)](https://michi-vz.netlify.app/charts/gauge) | Concentric rings, one per item, with a centre readout. Since core 1.23.0, `sweepAngle` draws a PARTIAL gauge (track AND arc span it, so `startAngle: -90, sweepAngle: 180` is the classic half gauge) and `gradient` strokes the arc with a linear multi-stop ramp anchored to the full sweep; since core 1.24.0, `min`, `ticks`, `endLabels`, `valueMarker` and `sweepFit` position a value within a range (svg annotations in every renderer, an overlay above canvas/WebGPU, carried into svg and PNG exports); since core 1.25.0, `annotationTooltipFormatter` gives each marker, tick and end label its OWN hover readout, resolved from geometry at the host level (the annotations stay pointer-events:none) so it works in every renderer and leaves the active ring — and the centre readout — untouched |
 | [Fountain (Jet d'Eau)](https://michi-vz.netlify.app/charts/fountain) | Apex height is the value, plume width is the uncertainty. Experimental |
 
@@ -50,7 +50,7 @@ Each name links to its live demo page on the docs site.
 
 | Chart | For |
 | --- | --- |
-| [Choropleth Map](https://michi-vz.netlify.app/charts/choropleth-map) | Your GeoJSON shaded by threshold scale or category map, 13 projections |
+| [Choropleth Map](https://michi-vz.netlify.app/charts/choropleth-map) | Your GeoJSON shaded by threshold scale or category map, 13 projections; `sequentialScheme(name, count)` (core 1.28.0) gives ColorBrewer palettes for `colorScale.range` without d3 |
 | [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols: force de-overlap, exact placement, or equal hexagon tiles on a honeycomb (`shape: "hexagon"`, `positionMode: "honeycomb"`) with a value colour scale and pin markers |
 
 Map data is never bundled. `geography` is always a prop.
