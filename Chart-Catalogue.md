@@ -18,7 +18,7 @@ Each name links to its live demo page on the docs site.
 
 | Chart | For |
 | --- | --- |
-| [Area](https://michi-vz.netlify.app/charts/area) | Part-to-whole over time, stacked |
+| [Area](https://michi-vz.netlify.app/charts/area) | Part-to-whole over time, stacked; `stacked: false` overlaps series that don't add up (shares, rates) |
 | [Ribbon](https://michi-vz.netlify.app/charts/ribbon) | Stacked columns linked by connector ribbons across periods |
 | [Vertical Stack Bar](https://michi-vz.netlify.app/charts/vertical-stack-bar) | Stacked columns with an explicit missing-data marker |
 | [Bar-Bell](https://michi-vz.netlify.app/charts/bar-bell) | Cumulative horizontal segments with end-cap circles |
@@ -43,7 +43,7 @@ Each name links to its live demo page on the docs site.
 | Chart | For |
 | --- | --- |
 | [Scatter](https://michi-vz.netlify.app/charts/scatter) | Two numeric variables, bubble size for a third |
-| [Sankey](https://michi-vz.netlify.app/charts/sankey) | Flows between nodes, band thickness is the value |
+| [Sankey](https://michi-vz.netlify.app/charts/sankey) | Flows between nodes, band thickness is the value; `hoverHighlight` brings a hovered node's or flow's links forward |
 | [Radial Tree](https://michi-vz.netlify.app/charts/radial-tree) | Radial dendrogram with adaptive label density |
 
 ## Maps
