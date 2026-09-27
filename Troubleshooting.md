@@ -67,6 +67,14 @@ overlays showed the single-series tooltip and the formatter was never called.
 Symptom: the crosshair moves, the tooltip holds `<strong>Label</strong><br>year:
 value` and stays hidden. Upgrade; no consumer change needed.
 
+## After upgrading to core 1.29, `timeline().seek(n)` lands on a different step
+
+Since core 1.29 `seek` looks for the period first, comparing as text, and treats a number as a
+position (0 = first) only when no period matches. So `seek(2021)` finds the period 2021 whether
+the dates are numbers or strings, but code that passed a position which is also a period value,
+such as `seek(2)` on months 1 to 12 or on periods `[1, 2, 3, 4]`, now lands on the period 2, not
+the third step. Call `seekIndex(i)` to go by position; the built-in scrubber does.
+
 ## An Angular chart element renders nothing, and nothing throws
 
 You marked `packages/angular` (or one of its per-chart modules) `sideEffects: false`.
