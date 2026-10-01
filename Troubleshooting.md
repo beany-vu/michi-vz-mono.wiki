@@ -177,3 +177,11 @@ prompt, so all eight packages are refused and nothing is published or staged. Us
 a granular access token with "bypass 2FA" in `~/.npmrc` (the 90-day kind), or run
 `pnpm release` yourself in an interactive terminal. An E401 on `npm whoami` before
 that means the token itself is dead.
+
+## A tooltip near the right edge is cut off or squeezed into a narrow column
+
+Fixed in core 1.31.2. Every chart now places its tooltip through `render/placeTooltip.ts`,
+which measures the tooltip at left 0 (its natural width) before deciding to flip, and flips at
+the window edge as well as the host edge. A new chart must call `placeTooltip(host, tooltip, ev)`
+AFTER setting the content and visibility, never set `tooltip.style.left/top` itself.
+
