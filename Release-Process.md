@@ -41,9 +41,13 @@ git push origin --tags    # see the note below: this does NOT create the Release
    pins `core` EXACTLY (`@michi-vz/react@1.12.0` requires `@michi-vz/core@1.22.0`, and
    a missing core makes `npm install @michi-vz/react` fail outright). Always verify
    with a direct registry read before telling anyone the release is out.
-2. **Pushing tags does NOT create the GitHub Releases.** `github-releases.yml` is
-   described as running on tag push, but every run in its history is `schedule`; no
-   push event has ever triggered it (checked 2026-09-10). The Releases appear at the
+2. **Pushing tags does NOT create the GitHub Releases, and does NOT deploy the docs.**
+   Cause found 2026-10-01: GitHub creates no push event at all when MORE THAN THREE
+   tags are pushed at once, and every release pushes eight. So neither
+   `github-releases.yml` nor `deploy-docs.yml` (trigger `@michi-vz/core@*`) ever fires
+   from `git push origin --tags`. Start the docs deploy by hand with
+   `gh workflow run deploy-docs.yml --ref main`, or push the core tag on its own first
+   (`git push origin @michi-vz/core@<v>`) and the rest afterwards. The Releases appear at the
    next daily cron (~11:16 UTC), or immediately if you run the workflow manually from
    the Actions tab. It is idempotent, so a manual run is always safe.
 

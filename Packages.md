@@ -1,20 +1,20 @@
 # Packages
 
 All published under the [@michi-vz](https://www.npmjs.com/org/michi-vz) npm
-scope. Versions below are the state of `main` on 2026-09-27 (release v1.12.7); npm is
+scope. Versions below are the state of `main` on 2026-10-01 (release v1.12.8); npm is
 the source of truth.
 
 | Package | Version | For |
 | --- | --- | --- |
-| `@michi-vz/core` | 1.29.0 | The engine. No framework dependencies |
-| `@michi-vz/wc` | 1.19.0 | Native web components, Lit, light DOM |
-| `@michi-vz/react` | 1.12.7 | React 18 and up |
-| `@michi-vz/vue` | 1.8.7 | Vue 3 |
-| `@michi-vz/svelte` | 1.8.7 | Svelte 4 and up |
-| `@michi-vz/angular` | 1.16.0 | Angular 16 and up |
-| `@michi-vz/insights` | 0.2.35 | Opt-in AI layer. Experimental |
-| `@michi-vz/devtools` | 0.3.0 | In-page inspect, diff, profile, audit. Dev dependency |
-| `@michi-vz/examples` | 1.2.0 | Shared example datasets, used by docs and Storybook |
+| `@michi-vz/core` | 1.30.0 | The engine. No framework dependencies |
+| `@michi-vz/wc` | 1.20.0 | Native web components, Lit, light DOM |
+| `@michi-vz/react` | 1.12.8 | React 18 and up |
+| `@michi-vz/vue` | 1.8.8 | Vue 3 |
+| `@michi-vz/svelte` | 1.8.8 | Svelte 4 and up |
+| `@michi-vz/angular` | 1.17.0 | Angular 16 and up |
+| `@michi-vz/insights` | 0.2.36 | Opt-in AI layer. Experimental |
+| `@michi-vz/devtools` | 0.3.1 | In-page inspect, diff, profile, audit. Dev dependency |
+| `@michi-vz/examples` | 1.3.0 | Shared example datasets, used by docs and Storybook |
 
 Versions differ per package because Changesets only bumps what a change
 actually touches.

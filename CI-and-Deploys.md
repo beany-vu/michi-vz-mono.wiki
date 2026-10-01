@@ -7,7 +7,7 @@ the same ref.
 | Workflow | Trigger | Does |
 | --- | --- | --- |
 | `ci.yml` | Push to `main`, pull request, manual | build, typecheck, lint, format check, test, playground |
-| `deploy-docs.yml` | Push to `main` touching docs or a package docs depends on, manual | Netlify deploy, behind a manual approval |
+| `deploy-docs.yml` | Push of a `@michi-vz/core@*` tag (only when 3 or fewer tags are pushed at once; see Release-Process), manual | Netlify deploy, behind a manual approval |
 | `release.yml` | Manual only | Changesets version pull request, then npm publish |
 | `github-releases.yml` | Manual | GitHub release entries |
 

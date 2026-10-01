@@ -168,3 +168,12 @@ Angular parses the part before the colon as an event target (`window:`,
 handler)` in `afterNextRender`, and pass the `injector` to `bindChart` because
 that callback runs outside the injection context.
 
+
+## `pnpm release` fails with E403 "Two-factor authentication ... is required"
+
+Seen 2026-10-01. `npm login` gives a session that needs a one-time code for every
+publish, and `changeset publish` in a non-interactive shell cannot answer the
+prompt, so all eight packages are refused and nothing is published or staged. Use
+a granular access token with "bypass 2FA" in `~/.npmrc` (the 90-day kind), or run
+`pnpm release` yourself in an interactive terminal. An E401 on `npm whoami` before
+that means the token itself is dead.

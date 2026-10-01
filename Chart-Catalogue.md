@@ -10,7 +10,7 @@ Each name links to its live demo page on the docs site.
 
 | Chart | For |
 | --- | --- |
-| [Line](https://michi-vz.netlify.app/charts/line) | Trends over time, one or many series, optional gap detection |
+| [Line](https://michi-vz.netlify.app/charts/line) | Trends over time, one or many series, optional gap detection. Since core 1.30.0, `areaFill` fades each series' colour down to a baseline under its line and `lastPointLabel` prints the latest value above the last point (svg text in every renderer, kept in exports) |
 | [Fan](https://michi-vz.netlify.app/charts/fan) | Forecast fan: history, dashed median, nested confidence bands |
 | [Range](https://michi-vz.netlify.app/charts/range) | Min and max bands per series over time |
 
