@@ -1,20 +1,20 @@
 # Packages
 
 All published under the [@michi-vz](https://www.npmjs.com/org/michi-vz) npm
-scope. Versions below are the state of `main` on 2026-10-01 (release v1.12.8); npm is
+scope. Versions below are the state of `main` on 2026-10-01 (release v1.13.0); npm is
 the source of truth.
 
 | Package | Version | For |
 | --- | --- | --- |
-| `@michi-vz/core` | 1.30.0 | The engine. No framework dependencies |
-| `@michi-vz/wc` | 1.20.0 | Native web components, Lit, light DOM |
-| `@michi-vz/react` | 1.12.8 | React 18 and up |
-| `@michi-vz/vue` | 1.8.8 | Vue 3 |
-| `@michi-vz/svelte` | 1.8.8 | Svelte 4 and up |
-| `@michi-vz/angular` | 1.17.0 | Angular 16 and up |
-| `@michi-vz/insights` | 0.2.36 | Opt-in AI layer. Experimental |
-| `@michi-vz/devtools` | 0.3.1 | In-page inspect, diff, profile, audit. Dev dependency |
-| `@michi-vz/examples` | 1.3.0 | Shared example datasets, used by docs and Storybook |
+| `@michi-vz/core` | 1.31.0 | The engine. No framework dependencies |
+| `@michi-vz/wc` | 1.21.0 | Native web components, Lit, light DOM |
+| `@michi-vz/react` | 1.13.0 | React 18 and up |
+| `@michi-vz/vue` | 1.9.0 | Vue 3 |
+| `@michi-vz/svelte` | 1.9.0 | Svelte 4 and up |
+| `@michi-vz/angular` | 1.18.0 | Angular 16 and up |
+| `@michi-vz/insights` | 0.2.37 | Opt-in AI layer. Experimental |
+| `@michi-vz/devtools` | 0.3.2 | In-page inspect, diff, profile, audit. Dev dependency |
+| `@michi-vz/examples` | 1.4.0 | Shared example datasets, used by docs and Storybook |
 
 Versions differ per package because Changesets only bumps what a change
 actually touches.
@@ -50,3 +50,11 @@ temporal axis and an adapter.
 Permissive OSS only: MIT, Apache, BSD, ISC. tsup externalizes dependencies and
 peer dependencies automatically. The `wc` browser bundle is the exception and
 inlines everything.
+
+## App-wide defaults
+
+Since core 1.31.0, `setMichiVzDefaults({ colors, fontFamily, barRadius, tileRadius, tooltip })`
+sets the look every chart starts from, once per app (the `Highcharts.setOptions`
+counterpart). Every framework package re-exports it; a chart prop still wins. Values
+are resolved before drawing, so svg, canvas and webgpu match. Docs:
+https://michi-vz.netlify.app/guide/defaults

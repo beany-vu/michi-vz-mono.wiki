@@ -22,7 +22,7 @@ Each name links to its live demo page on the docs site.
 | [Ribbon](https://michi-vz.netlify.app/charts/ribbon) | Stacked columns linked by connector ribbons across periods |
 | [Vertical Stack Bar](https://michi-vz.netlify.app/charts/vertical-stack-bar) | Stacked columns with an explicit missing-data marker |
 | [Bar-Bell](https://michi-vz.netlify.app/charts/bar-bell) | Cumulative horizontal segments with end-cap circles |
-| [Treemap](https://michi-vz.netlify.app/charts/treemap) | Hierarchical tiles, optional two-part split, mobile stack layout |
+| [Treemap](https://michi-vz.netlify.app/charts/treemap) | Hierarchical tiles, optional two-part split, mobile stack layout. Since core 1.31.0, `tileRadius` rounds every tile the same in svg, canvas and webgpu |
 | [Pie / Donut](https://michi-vz.netlify.app/charts/pie) | Share of a whole, `innerRadiusRatio` for a donut |
 | [Bubble](https://michi-vz.netlify.app/charts/bubble) | Gravity-clustered circles, optional realized core and untapped ring |
 
