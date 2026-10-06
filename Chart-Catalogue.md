@@ -51,6 +51,6 @@ Each name links to its live demo page on the docs site.
 | Chart | For |
 | --- | --- |
 | [Choropleth Map](https://michi-vz.netlify.app/charts/choropleth-map) | Your GeoJSON shaded by threshold scale or category map, 13 projections; `sequentialScheme(name, count)` (core 1.28.0) gives ColorBrewer palettes for `colorScale.range` without d3 |
-| [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols: force de-overlap, exact placement, or equal hexagon tiles on a honeycomb (`shape: "hexagon"`, `positionMode: "honeycomb"`) with a value colour scale and pin markers |
+| [Symbol Map](https://michi-vz.netlify.app/charts/symbol-map) | Lng/lat symbols: force de-overlap, exact placement, or equal hexagon tiles on a honeycomb (`shape: "hexagon"`, `positionMode: "honeycomb"`) with a value colour scale and pin markers; `honeycomb.placement: "geographic"` keeps neighbouring tiles in their real order, `honeycomb.reserve: "all"` keeps the layout fixed when values change, and a marker `tile` pins a tile wherever it lands |
 
 Map data is never bundled. `geography` is always a prop.
